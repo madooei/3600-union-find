@@ -35,7 +35,9 @@ public class ForestDisjointSet<T> implements DisjointSet<T> {
 
   @Override
   public T find(T x) {
-    checkPresent(x);
+    if (x == null || !parent.containsKey(x)) {
+      throw new IllegalArgumentException();
+    }
     T root = x;
     while (!parent.get(root).equals(root)) {
       root = parent.get(root);
@@ -52,6 +54,7 @@ public class ForestDisjointSet<T> implements DisjointSet<T> {
 
   @Override
   public void union(T x, T y) {
+    // find already checks for null and presence
     T rootX = find(x);
     T rootY = find(y);
     if (rootX.equals(rootY)) {
@@ -75,13 +78,7 @@ public class ForestDisjointSet<T> implements DisjointSet<T> {
 
   @Override
   public boolean connected(T x, T y) {
+    // find already checks for null and presence
     return find(x).equals(find(y));
-  }
-
-  // Throws IllegalArgumentException if x is null or not present.
-  private void checkPresent(T x) {
-    if (x == null || !parent.containsKey(x)) {
-      throw new IllegalArgumentException();
-    }
   }
 }
