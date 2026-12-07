@@ -186,15 +186,15 @@ public abstract class DisjointSetTest {
   }
 
   @Test
-  public void kruskalUnionsConnectThreeAndFive() {
+  public void kruskalUnionsConnectZeroAndOne() {
     addKruskalUnions();
-    assertTrue(sets.connected(3, 5));
+    assertTrue(sets.connected(0, 1));
   }
 
   @Test
-  public void kruskalUnionsLeaveTwoAndThreeApart() {
+  public void kruskalUnionsLeaveOneAndFourApart() {
     addKruskalUnions();
-    assertFalse(sets.connected(2, 3));
+    assertFalse(sets.connected(1, 4));
   }
 
   @Test
@@ -206,7 +206,7 @@ public abstract class DisjointSetTest {
   @Test
   public void lastKruskalUnionConnectsEveryElement() {
     addKruskalUnions();
-    sets.union(2, 3);
+    sets.union(1, 4);
     assertTrue(sets.connected(0, 5));
   }
 
@@ -333,14 +333,14 @@ public abstract class DisjointSetTest {
 
   // Adds the six vertices of the example graph from the chapter on minimum
   // spanning trees, then makes the unions for the first four edges Kruskal's
-  // algorithm takes. That leaves the sets {0, 2} and {1, 3, 4, 5}.
+  // algorithm takes. That leaves the sets {0, 1, 2, 3} and {4, 5}.
   private void addKruskalUnions() {
     for (int vertex = 0; vertex <= 5; vertex++) {
       sets.add(vertex);
     }
     sets.union(0, 2);
+    sets.union(2, 3);
     sets.union(1, 3);
     sets.union(4, 5);
-    sets.union(1, 4);
   }
 }

@@ -83,15 +83,15 @@ public class KruskalTest {
   }
 
   @Test
-  public void treeOfTheExampleCosts54() {
-    // The tree is 0-2, 2-3, 1-3, 4-5, and 1-4: 6 + 16 + 9 + 11 + 12.
+  public void treeOfTheExampleCosts63() {
+    // The tree is 0-2, 2-3, 1-3, 4-5, and 1-4: 6 + 7 + 9 + 11 + 30.
     Graph<Integer> tree = Kruskal.minimumSpanningTree(exampleGraph());
-    assertEquals(54.0, totalWeight(tree));
+    assertEquals(63.0, totalWeight(tree));
   }
 
   @Test
   public void treeTakesTheCheaperOfTwoWaysToAttachAVertex() {
-    // 1 can attach through 0-1 at 50 or through 1-3 at 9.
+    // 1 can attach through 0-1 at 25 or through 1-3 at 9.
     Graph<Integer> tree = Kruskal.minimumSpanningTree(exampleGraph());
     assertFalse(tree.containsEdge(0, 1));
   }
@@ -215,12 +215,12 @@ public class KruskalTest {
     for (int vertex = 0; vertex <= 5; vertex++) {
       graph.addVertex(vertex);
     }
-    addUndirected(graph, 0, 1, 50);
+    addUndirected(graph, 0, 1, 25);
     addUndirected(graph, 0, 2, 6);
     addUndirected(graph, 1, 3, 9);
-    addUndirected(graph, 1, 4, 12);
-    addUndirected(graph, 2, 3, 16);
-    addUndirected(graph, 3, 5, 15);
+    addUndirected(graph, 1, 4, 30);
+    addUndirected(graph, 2, 3, 7);
+    addUndirected(graph, 3, 5, 35);
     addUndirected(graph, 4, 5, 11);
   }
 

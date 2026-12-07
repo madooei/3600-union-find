@@ -42,7 +42,7 @@ public class ForestDisjointSet<T> implements DisjointSet<T> {
     }
     // path compression: point every element on the path straight at the root
     T current = x;
-    while (!current.equals(root)) {
+    while (!parent.get(current).equals(root)) {
       T next = parent.get(current);  // save the old parent before changing it
       parent.put(current, root);
       current = next;
@@ -57,15 +57,20 @@ public class ForestDisjointSet<T> implements DisjointSet<T> {
     if (rootX.equals(rootY)) {
       return;  // already in the same set
     }
-    // union by size: rootY becomes the root of the smaller tree
-    if (size.get(rootX) < size.get(rootY)) {
-      T temp = rootX;
-      rootX = rootY;
-      rootY = temp;
+    // union by size: the root of the smaller tree goes under the other root
+    if (size.get(rootX) >= size.get(rootY)) {
+      putUnder(rootY, rootX);  // on a tie, rootY goes under rootX
+    } else {
+      putUnder(rootX, rootY);
     }
-    parent.put(rootY, rootX);
-    size.put(rootX, size.get(rootX) + size.get(rootY));
-    size.remove(rootY);  // rootY is not a root anymore
+  }
+
+  // Puts the root smaller under the root larger. The tree of larger has at
+  // least as many elements as the tree of smaller.
+  private void putUnder(T smaller, T larger) {
+    parent.put(smaller, larger);
+    size.put(larger, size.get(larger) + size.get(smaller));
+    size.remove(smaller);  // smaller is not a root anymore
   }
 
   @Override
