@@ -49,10 +49,4 @@ public class ForestDisjointSet<T> implements DisjointSet<T> {
     // TODO: Implement me
     throw new UnsupportedOperationException("TODO: Implement me");
   }
-
-  // Throws IllegalArgumentException if x is null or not present.
-  private void checkPresent(T x) {
-    // TODO: Implement me
-    throw new UnsupportedOperationException("TODO: Implement me");
-  }
 }
