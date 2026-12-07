@@ -83,15 +83,15 @@ public class ForestDisjointSetTest extends DisjointSetTest {
 
   @Test
   public void kruskalUnionsPutTheSmallerTreeUnderTheLargerOne() {
-    // Before union(2, 3), the tree of 0 has two elements and the tree of 1
-    // has four. So 0 goes under 1.
+    // Before union(1, 3), the tree of 1 has one element and the tree of 0
+    // has three. So 1 goes under 0.
     ForestDisjointSet<Integer> forest = forestOf(6);
     forest.union(0, 2);
+    forest.union(2, 3);
     forest.union(1, 3);
     forest.union(4, 5);
     forest.union(1, 4);
-    forest.union(2, 3);
-    assertEquals(1, parentOf(forest, 0));
+    assertEquals(0, parentOf(forest, 1));
   }
 
   @Test

@@ -13,9 +13,9 @@ public final class KruskalDemo {
 
   public static void main(String[] args) {
     Graph<Integer> graph = buildExampleGraph();
-    System.out.println("edges: 0-1 (50), 0-2 (6), 1-3 (9), 1-4 (12), 2-3 (16), 3-5 (15), 4-5 (11)");
+    System.out.println("edges: 0-1 (25), 0-2 (6), 1-3 (9), 1-4 (30), 2-3 (7), 3-5 (35), 4-5 (11)");
 
-    // Expect the edges 0-2 (6), 1-3 (9), 1-4 (12), 2-3 (16), and 4-5 (11), for a total of 54.0.
+    // Expect the edges 0-2 (6), 1-3 (9), 1-4 (30), 2-3 (7), and 4-5 (11), for a total of 63.0.
     Graph<Integer> tree = Kruskal.minimumSpanningTree(graph);
     System.out.println("tree:");
     double total = 0.0;
@@ -37,12 +37,12 @@ public final class KruskalDemo {
     for (int vertex = 0; vertex <= 5; vertex++) {
       graph.addVertex(vertex);
     }
-    addUndirected(graph, 0, 1, 50);
+    addUndirected(graph, 0, 1, 25);
     addUndirected(graph, 0, 2, 6);
     addUndirected(graph, 1, 3, 9);
-    addUndirected(graph, 1, 4, 12);
-    addUndirected(graph, 2, 3, 16);
-    addUndirected(graph, 3, 5, 15);
+    addUndirected(graph, 1, 4, 30);
+    addUndirected(graph, 2, 3, 7);
+    addUndirected(graph, 3, 5, 35);
     addUndirected(graph, 4, 5, 11);
     return graph;
   }

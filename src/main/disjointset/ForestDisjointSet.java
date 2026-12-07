@@ -37,6 +37,13 @@ public class ForestDisjointSet<T> implements DisjointSet<T> {
     throw new UnsupportedOperationException("TODO: Implement me");
   }
 
+  // Puts the root smaller under the root larger. The tree of larger has at
+  // least as many elements as the tree of smaller.
+  private void putUnder(T smaller, T larger) {
+    // TODO: Implement me
+    throw new UnsupportedOperationException("TODO: Implement me");
+  }
+
   @Override
   public boolean connected(T x, T y) {
     // TODO: Implement me
