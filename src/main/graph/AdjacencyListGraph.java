@@ -41,10 +41,11 @@ public class AdjacencyListGraph<V> implements Graph<V> {
     // remove the edges leaving the vertex
     edgeCount -= adjacency.get(vertex).size();
     adjacency.remove(vertex);
-    // remove the edges pointing into the vertex, wherever they are
+    // remove the edges arriving at the vertex, wherever they are
     for (V other : adjacency) {
       Map<V, Double> out = adjacency.get(other);
-      if (out.remove(vertex)) {  // remove reports whether an edge was there
+      if (out.containsKey(vertex)) {
+        out.remove(vertex);
         edgeCount--;
       }
     }
@@ -61,17 +62,16 @@ public class AdjacencyListGraph<V> implements Graph<V> {
 
   @Override
   public boolean addEdge(V from, V to, double weight) {
-    if (from == null || to == null) {
+    if (from == null
+        || to == null
+        || from.equals(to)
+        || !adjacency.containsKey(from)
+        || !adjacency.containsKey(to)) {
       throw new IllegalArgumentException();
-    }
-    if (from.equals(to)) {
-      throw new IllegalArgumentException();
-    }
-    if (!adjacency.containsKey(from) || !adjacency.containsKey(to)) {
-      throw new IllegalArgumentException();  // both endpoints must be in the graph
     }
     Map<V, Double> out = adjacency.get(from);
-    boolean isNew = out.put(to, weight);  // put reports whether the edge was new
+    boolean isNew = !out.containsKey(to);
+    out.put(to, weight);  // replaces the weight if the edge exists
     if (isNew) {
       edgeCount++;
     }
@@ -89,9 +89,10 @@ public class AdjacencyListGraph<V> implements Graph<V> {
       throw new IllegalArgumentException();
     }
     Map<V, Double> out = adjacency.get(from);
-    if (out == null || !out.remove(to)) {
+    if (out == null || !out.containsKey(to)) {
       return false;  // no such edge; nothing changed
     }
+    out.remove(to);
     edgeCount--;
     return true;
   }
