@@ -44,9 +44,6 @@ code/
         ForestDisjointSetTest.java    # runs it against ForestDisjointSet, plus its own tests
       spanningtree/
         KruskalTest.java              # the minimum spanning tree scenarios for Kruskal
-      set/
-        SetTest.java                  # unchanged copy of the course Set contract suite
-        HashSetTest.java              # runs it against HashSet
   scripts/
     test.sh                           # compile and run the JUnit tests
     run.sh                            # compile and run one demo
